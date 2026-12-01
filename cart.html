@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Style Canvas | Cart &amp; Payment</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('css') }}">
+</head>
+<body data-page="cart" data-uid="{{ user.id }}" data-user-name="{{ user.name }}" data-free-over="{{ free_over }}">
+
+    {% with active = 'cart' %}{% include '_navbar.html' %}{% endwith %}
+
+    <main class="hero-container">
+        <h1 class="section-title page-title">Cart &amp; Payment</h1>
+
+        <section class="panel cart-empty" id="emptyCart" hidden>
+            <div class="hero-icon"><i class="fa-solid fa-cart-shopping"></i></div>
+            <h2>Your cart is empty</h2>
+            <p class="description">Add a few items from the store and they will show up here.</p>
+            <a href="{{ url_for('store') }}#products" class="btn btn-primary">Browse Products</a>
+        </section>
+
+        <div class="cart-layout" id="cartLayout" hidden>
+            <div class="cart-main">
+                <section class="panel">
+                    <h2>Your items</h2>
+                    <div id="cartLines"></div>
+                </section>
+
+                <form class="panel" id="checkoutForm" novalidate>
+                    <h2>Delivery details</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="custName">Customer Name</label>
+                            <input type="text" id="custName" autocomplete="name" value="{{ user.name }}" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="custPhone">Phone Number</label>
+                            <input type="tel" id="custPhone" autocomplete="tel" placeholder="01XXXXXXXXX" value="{{ user.phone or '' }}" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="custAddress">Shipping Address</label>
+                        <textarea id="custAddress" rows="3" autocomplete="street-address" placeholder="House, road, area, city" required></textarea>
+                    </div>
+
+                    <h2 class="pay-heading">Payment options</h2>
+                    <div class="pay-options" role="radiogroup" aria-label="Payment method">
+                        <label class="pay-option"><input type="radio" name="payment" value="cod" checked><span><i class="fa-solid fa-money-bill-wave"></i> Cash on Delivery</span></label>
+                        <label class="pay-option"><input type="radio" name="payment" value="bkash"><span><i class="fa-solid fa-mobile-screen"></i> bKash</span></label>
+                        <label class="pay-option"><input type="radio" name="payment" value="nagad"><span><i class="fa-solid fa-mobile-screen-button"></i> Nagad</span></label>
+                        <label class="pay-option"><input type="radio" name="payment" value="card"><span><i class="fa-solid fa-credit-card"></i> Card</span></label>
+                    </div>
+
+                    <div class="pay-panel" data-panel="cod">
+                        <p>Pay in cash when your order arrives. Please keep the exact amount ready.</p>
+                    </div>
+
+                    <div class="pay-panel" data-panel="bkash" hidden>
+                        <p>1. Open bKash and choose <strong>Send Money</strong> to <strong>{{ merchant_bkash }}</strong> for the total shown.<br>2. Enter the number you paid from and the transaction ID below.</p>
+                        <div class="form-row">
+                            <div class="form-group"><label for="bkashSender">Your bKash Number</label><input type="tel" id="bkashSender" placeholder="01XXXXXXXXX"></div>
+                            <div class="form-group"><label for="bkashTrx">Transaction ID</label><input type="text" id="bkashTrx" placeholder="e.g. 8N7A6D5EF3" maxlength="20"></div>
+                        </div>
+                    </div>
+
+                    <div class="pay-panel" data-panel="nagad" hidden>
+                        <p>1. Open Nagad and choose <strong>Send Money</strong> to <strong>{{ merchant_nagad }}</strong> for the total shown.<br>2. Enter the number you paid from and the transaction ID below.</p>
+                        <div class="form-row">
+                            <div class="form-group"><label for="nagadSender">Your Nagad Number</label><input type="tel" id="nagadSender" placeholder="01XXXXXXXXX"></div>
+                            <div class="form-group"><label for="nagadTrx">Transaction ID</label><input type="text" id="nagadTrx" placeholder="e.g. 70XA1B2C3D" maxlength="20"></div>
+                        </div>
+                    </div>
+
+                    <div class="pay-panel" data-panel="card" hidden>
+                        <p>Card details are checked for format only. This demo checkout does not charge your card, and only the last 4 digits are saved with the order.</p>
+                        <div class="form-group"><label for="cardNumber">Card Number</label><input type="text" id="cardNumber" inputmode="numeric" autocomplete="cc-number" placeholder="1234 5678 9012 3456" maxlength="23"></div>
+                        <div class="form-row">
+                            <div class="form-group"><label for="cardExpiry">Expiry (MM/YY)</label><input type="text" id="cardExpiry" inputmode="numeric" autocomplete="cc-exp" placeholder="MM/YY" maxlength="5"></div>
+                            <div class="form-group"><label for="cardCvc">CVC</label><input type="password" id="cardCvc" inputmode="numeric" autocomplete="cc-csc" placeholder="123" maxlength="4"></div>
+                        </div>
+                    </div>
+
+                    <p class="login-message" id="orderMessage" role="alert" aria-live="polite"></p>
+                </form>
+            </div>
+
+            <aside class="panel summary">
+                <h2>Order summary</h2>
+                <div class="summary-row"><span>Subtotal</span><span id="sumSubtotal">৳0</span></div>
+                <div class="summary-row"><span>Delivery charge</span><span id="sumDelivery">৳0</span></div>
+                <p class="summary-hint" id="freeHint"></p>
+                <div class="summary-row summary-total"><span>Total payable</span><span id="sumTotal">৳0</span></div>
+                <div class="summary-row"><span>Payment</span><span id="sumPayment">Cash on Delivery</span></div>
+                <button type="submit" form="checkoutForm" class="btn btn-primary btn-block" id="placeOrderBtn">Confirm Order</button>
+                <a href="{{ url_for('store') }}#products" class="btn btn-outline btn-block continue-link">Continue Shopping</a>
+            </aside>
+        </div>
+
+    </main>
+
+    <!-- Order receipt (opened by script.js after POST /api/orders succeeds) -->
+    <div class="modal-overlay" id="receiptModal" role="dialog" aria-modal="true" aria-labelledby="receiptTitle">
+        <div class="modal-card receipt-card">
+            <button type="button" class="close-btn" id="closeReceiptBtn" aria-label="Close receipt">&times;</button>
+            <div class="confirm-head">
+                <div class="hero-icon"><i class="fa-solid fa-circle-check"></i></div>
+                <h2 id="receiptTitle">Order confirmed</h2>
+                <p class="description">Thank you! Please keep your order code.</p>
+                <div class="order-code" id="receiptCode"></div>
+            </div>
+            <div id="confLines"></div>
+            <div class="summary-row"><span>Subtotal</span><span id="confSubtotal"></span></div>
+            <div class="summary-row"><span>Delivery charge</span><span id="confDelivery"></span></div>
+            <div class="summary-row summary-total"><span>Total payable</span><span id="confTotal"></span></div>
+            <dl class="conf-details" id="confDetails"></dl>
+            <a href="{{ url_for('store') }}#products" class="btn btn-primary btn-block" id="receiptContinue">Continue Shopping</a>
+        </div>
+    </div>
+
+    {% include '_footer.html' %}
+
+    <script src="{{ url_for('js') }}"></script>
+</body>
+</html>

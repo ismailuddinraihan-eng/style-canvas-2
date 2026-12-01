@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Style Canvas | Login or Sign Up</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('css') }}">
+</head>
+<body data-page="login">
+
+    <nav class="navbar">
+        <div class="logo">
+            <span class="logo-text">Style</span><span class="logo-highlight">Canvas</span>
+            <span class="tagline">MEN'S FASHION</span>
+        </div>
+    </nav>
+
+    <main class="hero-container">
+        <div class="hero-card auth-card">
+            <div class="hero-left">
+                <div class="badge">WELCOME</div>
+                <h1>Sign in to your <span class="hero-title-bold">Style Canvas</span> account</h1>
+                <p class="description">Log in with your email or phone number to start shopping, or create a free account in a few seconds.</p>
+
+                <div class="auth-tabs" role="tablist">
+                    <button type="button" class="auth-tab active" role="tab" id="tabLogin" data-mode="login" aria-selected="true">Log In</button>
+                    <button type="button" class="auth-tab" role="tab" id="tabSignup" data-mode="signup" aria-selected="false">Sign Up</button>
+                </div>
+
+                <form id="authForm" novalidate>
+                    <div class="form-group" id="nameGroup" hidden>
+                        <label for="authName">Full Name</label>
+                        <input type="text" id="authName" autocomplete="name" placeholder="Your name">
+                    </div>
+                    <div class="form-group">
+                        <label for="authIdentifier">Email or Phone Number</label>
+                        <input type="text" id="authIdentifier" autocomplete="username" placeholder="you@example.com or 01XXXXXXXXX" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="authPassword">Password</label>
+                        <input type="password" id="authPassword" autocomplete="current-password" placeholder="At least 6 characters" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block" id="authSubmit">Log In</button>
+                    <p class="login-message" id="loginMessage" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+
+            <div class="hero-right">
+                <div class="hero-content-box">
+                    <div class="hero-icon"><i class="fa-solid fa-shirt"></i></div>
+                    <h2>Wear your own canvas</h2>
+                    <p>Polos, shirts, denim, shoes and accessories, delivered across Bangladesh with Cash on Delivery, bKash, Nagad or card.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="{{ url_for('js') }}"></script>
+</body>
+</html>

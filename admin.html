@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Style Canvas | Admin Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('css') }}">
+</head>
+<body data-page="admin" data-statuses='{{ statuses|tojson }}'>
+
+    <nav class="navbar">
+        <a class="logo" href="{{ url_for('admin_dashboard') }}">
+            <span class="logo-text">Style</span><span class="logo-highlight">Canvas</span>
+            <span class="tagline">ADMIN</span>
+        </a>
+        <div class="nav-actions admin-actions">
+            <button type="button" class="btn btn-outline" id="refreshBtn"><i class="fa-solid fa-rotate"></i> Refresh</button>
+            <a href="{{ url_for('admin_export') }}" class="btn btn-primary" id="exportBtn"><i class="fa-solid fa-download"></i> Export CSV</a>
+            <form method="post" action="{{ url_for('admin_logout') }}" class="inline-form">
+                <button type="submit" class="btn btn-login">Logout</button>
+            </form>
+        </div>
+    </nav>
+
+    <main class="hero-container admin-main">
+        {% if using_defaults %}
+        <p class="flash flash-warn" role="alert">You are signed in with the default local admin password. Set the <strong>ADMIN_USERNAME</strong> and <strong>ADMIN_PASSWORD</strong> environment variables before going live.</p>
+        {% endif %}
+
+        <h1 class="section-title page-title">Dashboard <span class="updated" id="updatedAt"></span></h1>
+
+        <div class="bottom-cards stat-cards" id="statCards">
+            <div class="feature-card">
+                <i class="fa-solid fa-users"></i>
+                <h3>Registered Users</h3>
+                <p class="stat-value" id="statUsers">–</p>
+            </div>
+            <div class="promo-card">
+                <h3><i class="fa-solid fa-bag-shopping"></i> Total Orders</h3>
+                <p class="stat-value" id="statOrders">–</p>
+            </div>
+            <div class="feature-card">
+                <i class="fa-solid fa-hourglass-half"></i>
+                <h3>Pending Orders</h3>
+                <p class="stat-value" id="statPending">–</p>
+            </div>
+            <div class="feature-card highlighted-card">
+                <i class="fa-solid fa-sack-dollar"></i>
+                <h3>Total Revenue</h3>
+                <p class="stat-value" id="statRevenue">–</p>
+                <p class="stat-note">excluding cancelled orders</p>
+            </div>
+        </div>
+
+        <section class="panel table-panel" id="ordersPanel">
+            <div class="table-head">
+                <h2>Orders</h2>
+                <label class="filter">
+                    <span>Show</span>
+                    <select id="statusFilter" aria-label="Filter orders by status">
+                        <option value="">All statuses</option>
+                        {% for s in statuses %}<option value="{{ s }}">{{ s }}</option>{% endfor %}
+                    </select>
+                </label>
+            </div>
+            <div class="table-wrap">
+                <table class="data-table" id="ordersTable">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th><th>Date / Time</th><th>Customer</th><th>Phone</th>
+                            <th>Address</th><th>Items</th><th>Total Payable</th><th>Payment / TrxID</th><th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ordersBody"></tbody>
+                </table>
+            </div>
+            <p class="table-empty" id="ordersEmpty" hidden>No orders to show.</p>
+            <p class="table-note" id="ordersNote" hidden></p>
+        </section>
+
+        <section class="panel table-panel" id="usersPanel">
+            <div class="table-head"><h2>Registered Users</h2></div>
+            <div class="table-wrap">
+                <table class="data-table" id="usersTable">
+                    <thead><tr><th>User ID</th><th>Name</th><th>Email / Phone</th><th>Signed Up</th></tr></thead>
+                    <tbody id="usersBody"></tbody>
+                </table>
+            </div>
+            <p class="table-empty" id="usersEmpty" hidden>No users yet.</p>
+            <p class="table-note" id="usersNote" hidden></p>
+        </section>
+    </main>
+
+    <script src="{{ url_for('js') }}"></script>
+</body>
+</html>

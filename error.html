@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Style Canvas | {{ title }}</title>
+    <link rel="stylesheet" href="{{ url_for('css') }}">
+</head>
+<body data-page="error">
+    <nav class="navbar">
+        <a class="logo" href="{{ url_for('entry') }}">
+            <span class="logo-text">Style</span><span class="logo-highlight">Canvas</span>
+            <span class="tagline">MEN'S FASHION</span>
+        </a>
+    </nav>
+    <main class="hero-container">
+        <div class="panel cart-empty">
+            <p class="error-code">{{ code }}</p>
+            <h2>{{ title }}</h2>
+            <p class="description">{{ message }}</p>
+            <a href="{{ url_for('entry') }}" class="btn btn-primary">Back to Style Canvas</a>
+        </div>
+    </main>
+</body>
+</html>

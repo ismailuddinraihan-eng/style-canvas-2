@@ -1,0 +1,18 @@
+<nav class="navbar">
+    <a class="logo" href="{{ url_for('store') }}">
+        <span class="logo-text">Style</span><span class="logo-highlight">Canvas</span>
+        <span class="tagline">MEN'S FASHION</span>
+    </a>
+    <div class="nav-links">
+        <a href="{{ url_for('store') }}" {% if active == 'home' %}class="active"{% endif %}>Home</a>
+        <a href="{{ url_for('store') }}#products">Products</a>
+        <a href="{{ url_for('store') }}#faq">FAQ</a>
+    </div>
+    <div class="nav-actions">
+        <a href="{{ url_for('cart_page') }}" class="btn btn-cart" id="openCartBtn" aria-label="Open cart">
+            <i class="fa-solid fa-cart-shopping"></i> Cart <span id="cartCount">0</span>
+        </a>
+        <span class="user-chip" title="Signed in"><i class="fa-solid fa-user"></i> {{ user.name }}</span>
+        <button type="button" class="btn btn-login" id="logoutBtn">Logout</button>
+    </div>
+</nav>

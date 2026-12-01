@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Style Canvas | Men's Fashion Store</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('css') }}">
+</head>
+<body data-page="store" data-uid="{{ user.id }}" data-user-name="{{ user.name }}">
+
+    {% with active = 'home' %}{% include '_navbar.html' %}{% endwith %}
+
+    <main class="hero-container">
+        <div class="hero-card">
+            <div class="hero-left">
+                <div class="badge">NEW SEASON COLLECTION</div>
+                <h1>Dress sharp. <span class="hero-title-bold">Feel confident.</span></h1>
+                <p class="description">Everyday essentials and statement pieces for men, from soft cotton polos to leather shoes, at prices that make sense.</p>
+
+                <div class="email-box">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" id="searchInput" placeholder="Search men's collection..." aria-label="Search products">
+                    <button type="button" class="btn btn-primary" id="searchBtn">Search</button>
+                </div>
+
+                <div class="action-buttons">
+                    <a href="#products" class="btn btn-primary">Shop Now</a>
+                    <a href="{{ url_for('cart_page') }}" class="btn btn-outline">View Cart</a>
+                </div>
+            </div>
+            <div class="hero-right">
+                <div class="hero-content-box">
+                    <div class="hero-icon"><i class="fa-solid fa-user-tie"></i></div>
+                    <h2>Welcome, {{ user.name }}</h2>
+                    <p>Free delivery on orders over ৳{{ '{:,}'.format(free_over) }}.</p>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title">Why shop with us</h2>
+        <div class="bottom-cards">
+            <div class="promo-card">
+                <h3>Free delivery</h3>
+                <p>On orders over ৳{{ '{:,}'.format(free_over) }}</p>
+            </div>
+            <div class="feature-card">
+                <i class="fa-solid fa-truck-fast"></i>
+                <h3>Fast Delivery</h3>
+                <p>Dispatched within 24 hours</p>
+            </div>
+            <div class="feature-card">
+                <i class="fa-solid fa-rotate-left"></i>
+                <h3>Easy Returns</h3>
+                <p>7-day size exchange</p>
+            </div>
+            <div class="feature-card highlighted-card">
+                <i class="fa-solid fa-wallet"></i>
+                <h3>Pay Your Way</h3>
+                <p>COD, bKash, Nagad or card</p>
+            </div>
+        </div>
+
+        <h2 class="section-title" id="products">Featured Products</h2>
+        <p class="no-results" id="noResults" hidden>No products match your search.</p>
+        <div class="product-grid">
+            {% for p in products %}
+            <div class="product-card" data-name="{{ p.name | lower }}">
+                {% if p.tag %}<span class="product-tag">{{ p.tag }}</span>{% endif %}
+                <div class="product-icon-box"><i class="fa-solid {{ p.icon }}"></i></div>
+                <h3>{{ p.name }}</h3>
+                <p class="price">৳{{ '{:,}'.format(p.price) }}</p>
+                <button type="button" class="btn btn-primary btn-sm add-to-cart-btn"
+                        data-id="{{ p.id }}" data-name="{{ p.name }}">Add to Cart</button>
+            </div>
+            {% endfor %}
+        </div>
+
+        <section class="info-section">
+            <h2>Men's fashion made for Bangladesh</h2>
+            <p>Style Canvas brings together breathable cotton polos, sharp formal shirts, durable denim, leather shoes and everyday accessories. Every piece is chosen to suit our climate and your budget, with simple online ordering and delivery to your door.</p>
+            <h2>Order in three steps</h2>
+            <p>Add what you like to your cart, enter your delivery details, and choose how you want to pay. You can pay on delivery or send money with bKash or Nagad.</p>
+        </section>
+
+        <section class="faq-section" id="faq">
+            <h2>Frequently Asked Questions</h2>
+            <div class="faq-item">
+                <button type="button" class="faq-question"><span>How long does delivery take?</span><i class="fa-solid fa-chevron-down faq-icon"></i></button>
+                <div class="faq-answer">Orders are usually delivered within 2-4 working days inside Chattogram and Dhaka, and 3-6 working days elsewhere in Bangladesh.</div>
+            </div>
+            <div class="faq-item">
+                <button type="button" class="faq-question"><span>What payment methods do you accept?</span><i class="fa-solid fa-chevron-down faq-icon"></i></button>
+                <div class="faq-answer">Cash on Delivery, bKash, Nagad and card. For bKash and Nagad you send money to our merchant number and enter your transaction ID at checkout.</div>
+            </div>
+            <div class="faq-item">
+                <button type="button" class="faq-question"><span>Is there a delivery charge?</span><i class="fa-solid fa-chevron-down faq-icon"></i></button>
+                <div class="faq-answer">Delivery is ৳80 per order, and free when your subtotal is ৳{{ '{:,}'.format(free_over) }} or more.</div>
+            </div>
+            <div class="faq-item">
+                <button type="button" class="faq-question"><span>Can I exchange the wrong size?</span><i class="fa-solid fa-chevron-down faq-icon"></i></button>
+                <div class="faq-answer">Yes. Unworn items with tags can be exchanged for another size within 7 days of delivery.</div>
+            </div>
+        </section>
+    </main>
+
+    {% include '_footer.html' %}
+
+    <script src="{{ url_for('js') }}"></script>
+</body>
+</html>
